@@ -1,6 +1,6 @@
 # @rumenx/seo
 
-[![CI](https://github.com/RumenDamyanov/npm-seo/actions/workflows/ci.yml/badge.svg)](https://github.com/RumenDamyanov/npm-seo/actions)
+[![CI](https://github.com/RumenDamyanov/npm-seo/actions/workflows/ci.yml/badge.svg)](https://github.com/RumenDamyanov/npm-seo/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/RumenDamyanov/npm-seo/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/RumenDamyanov/npm-seo/actions/workflows/github-code-scanning/codeql)
 [![Dependabot](https://github.com/RumenDamyanov/npm-seo/actions/workflows/dependabot/dependabot-updates/badge.svg)](https://github.com/RumenDamyanov/npm-seo/actions/workflows/dependabot/dependabot-updates)
 [![codecov](https://codecov.io/gh/RumenDamyanov/npm-seo/branch/master/graph/badge.svg)](https://codecov.io/gh/RumenDamyanov/npm-seo)
@@ -590,8 +590,8 @@ import { SeoManager } from '@rumenx/seo';
 const app = express();
 const seoManager = new SeoManager(config);
 
-app.get('/analyze', async (req, res) => {
-  const result = await seoManager.analyze(req.body.html);
+app.get('/analyze', (req, res) => {
+  const result = seoManager.analyze(req.body.html);
   res.json(result);
 });
 ```
@@ -603,7 +603,7 @@ import { SeoManager } from '@rumenx/seo';
 
 export async function getServerSideProps({ req }) {
   const seoManager = new SeoManager(config);
-  const analysis = await seoManager.analyze(pageContent);
+  const analysis = seoManager.analyze(pageContent);
 
   return {
     props: { seoData: analysis },
@@ -616,11 +616,15 @@ export async function getServerSideProps({ req }) {
 ```typescript
 const config = {
   baseUrl: 'https://example.com',
-  mode: 'comprehensive', // or 'fast'
-  aiProvider: 'openai',
+  mode: 'hybrid', // 'ai' | 'manual' | 'hybrid'
+  ai: {
+    provider: 'openai',
+    apiKey: process.env.OPENAI_API_KEY,
+    model: 'gpt-5.4-mini',
+  },
   validation: {
-    strictMode: true,
-    customRules: [],
+    enabled: true,
+    strict: true,
   },
   cache: {
     enabled: true,
@@ -631,9 +635,10 @@ const config = {
 
 ## 📚 Documentation
 
-- [**API Reference**](https://github.com/RumenDamyanov/npm-seo/blob/master/docs/api.md) - Complete API documentation
-- [**Examples**](https://github.com/RumenDamyanov/npm-seo/tree/master/examples) - Working code examples
-- [**Changelog**](https://github.com/RumenDamyanov/npm-seo/blob/master/CHANGELOG.md) - Version history and updates
+- [**Wiki**](https://github.com/RumenDamyanov/npm-seo/wiki) — Guides for configuration, AI providers, and frameworks
+- [**Examples**](https://github.com/RumenDamyanov/npm-seo/tree/master/examples) — Working code examples
+- [**AI guide**](docs/AI_SEO_GUIDE.md) — Provider setup kept in the repository
+- [**Changelog**](CHANGELOG.md) — Version history
 
 ## 🔗 Related Projects
 
@@ -650,6 +655,20 @@ Check out our other Node.js tools that work great with `@rumenx/seo`:
 - **[php-seo](https://github.com/RumenDamyanov/php-seo)** - SEO analysis and optimization library for PHP
 
 These tools complement each other to provide a complete content management and SEO solution for modern web applications.
+
+## 🧪 Development
+
+```bash
+npm ci
+npm test
+npm run test:coverage
+npm run lint
+npm run format:check
+npm run typecheck
+npm run quality
+```
+
+`npm run quality` runs ESLint, the Prettier check, and the type check. `prepublishOnly` also runs the CI tests and the build.
 
 ## 🤝 Contributing
 
