@@ -653,6 +653,7 @@ Check out our other Node.js tools that work great with `@rumenx/seo`:
 ### Other Languages
 
 - **[php-seo](https://github.com/RumenDamyanov/php-seo)** - SEO analysis and optimization library for PHP
+- **[rust-seo](https://github.com/RumenDamyanov/rust-seo)** - Meta tags, JSON-LD, and a deterministic score for Rust
 
 These tools complement each other to provide a complete content management and SEO solution for modern web applications.
 
