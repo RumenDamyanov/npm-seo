@@ -689,8 +689,7 @@ Security is important to us. Please review our [Security Policy](SECURITY.md) an
 If you find this library helpful, consider supporting its development:
 
 - ⭐ [Star the repository](https://github.com/RumenDamyanov/npm-seo)
-- 💰 [Sponsor on GitHub](https://github.com/sponsors/RumenDamyanov)
-- ☕ [Buy me a coffee](https://ko-fi.com/rumenx)
+- 💰 [Donate on Liberapay](https://liberapay.com/RumenX/donate)
 - 📢 Share with others
 
 ## 📄 License
